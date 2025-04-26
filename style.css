@@ -1,0 +1,107 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f9f9f9;
+  background-image: url(assets/cricket\ pic.avif);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh; /* VERY IMPORTANT */
+  background-attachment: fixed; /* ADD THIS */
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  position: fixed;
+  z-index: 1000;
+}
+
+button:hover {
+  background-color: #d32f2f;
+}
+
+
+/* NEW: Responsive title */
+.title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+
+/* Existing button, table CSS same rahega */
+
+/* Media Queries already jo diye the wo rahenge: */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .title {
+    font-size: 2rem;
+    
+  }
+
+  button {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .score-table th, .score-table td {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .score-table, .score-table thead, .score-table tbody, .score-table th, .score-table td, .score-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .score-table thead {
+    display: none;
+  }
+
+  .score-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: white;
+  }
+
+  .score-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .score-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-weight: bold;
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
